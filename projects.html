@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore my portfolio of web development projects and sample works">
+    <title>Projects - Chong Jun Cheng</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="logo">Chong Jun Cheng</h1>
+                <ul class="nav-menu">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html" class="active">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
+                    <span class="toggle-icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h2>My Projects</h2>
+                <p class="subtitle">A showcase of my recent work and accomplishments</p>
+            </div>
+        </section>
+
+        <section class="projects-section">
+            <div class="container animate-pop animate-delay-1">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="video.png" alt="Positive Impact of Gadgets">
+                    </div>
+                    <div class="project-content">
+                        <h3>Positive Impact of Gadgets</h3>
+                        <p class="project-description">
+                            This video project explores how modern technology and gadgets have positively transformed our daily lives, 
+                            from improving communication and productivity to enhancing education and healthcare. Created for the 
+                            Introduction to Information Technology course, this project demonstrates the beneficial role of technology 
+                            in society and its potential for creating positive change.
+                        </p>
+                        <div class="project-links">
+                            <a href="https://youtu.be/cmYG0iXdIAY" target="_blank" class="btn btn-primary project-btn">Watch on YouTube</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>Interested in Working Together?</h2>
+                <p>Let's discuss how I can help bring your project to life.</p>
+                <a href="contact.html" class="btn btn-primary">Get In Touch</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Chong Jun Cheng. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="LinkedIn">LinkedIn</a>
+                <a href="#" aria-label="GitHub">GitHub</a>
+                <a href="#" aria-label="Twitter">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Ensure animated elements stay visible after animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.animate-pop');
+            animatedElements.forEach(el => {
+                el.addEventListener('animationend', () => {
+                    el.classList.add('animated');
+                    el.style.opacity = '1';
+                });
+            });
+        });
+
+        // Dark mode toggle functionality
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        const toggleIcon = document.querySelector('.toggle-icon');
+
+        // Check for saved dark mode preference
+        const darkMode = localStorage.getItem('darkMode');
+        if (darkMode === 'enabled') {
+            body.classList.add('dark-mode');
+            toggleIcon.textContent = '☀️';
+        }
+
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                toggleIcon.textContent = '☀️'; // Sun icon
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                toggleIcon.textContent = '🌙'; // Moon icon
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+    </script>
+</body>
+</html>
